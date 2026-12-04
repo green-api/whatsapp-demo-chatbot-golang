@@ -122,9 +122,10 @@ func (h *CallHandlers) handleCallOption(n *chatbot.Notification, lang string) bo
 	case outgoingCallOption:
 		h.sendReply(chatID, h.enqueueOutgoing(senderID, chatID, lang), lang)
 	case incomingCallOption:
+		url := "https://raw.githubusercontent.com/green-api/whatsapp-demo-chatbot-golang/refs/heads/master/assets/" + incomingCallImage
 		caption := CallText("call_incoming_instruction", lang)
 
-		if err := h.Delivery.Upload(context.Background(), chatID, "assets/"+incomingCallImage, incomingCallImage, caption); err != nil {
+		if err := h.Delivery.SendFileByURL(context.Background(), chatID, url, incomingCallImage, caption); err != nil {
 			slog.Warn("Unable to send incoming call instructions", "error", err)
 		}
 	default:

@@ -56,7 +56,7 @@ Saving updates the dialogue map, deletes the legacy gptSession key and calls Set
 
 ## WhatsApp voice calls
 
-- Endpoint 16 queues an outgoing call in a private chat. Endpoint 17 uploads the incoming-call illustration with localized instructions. Each scene registers the incoming webhook handler and runs the call message handler before regular text commands.
+- Endpoint 16 queues an outgoing call in a private chat. Endpoint 17 sends the incoming-call illustration from the repository by URL with localized instructions. Each scene registers the incoming webhook handler and runs the call message handler before regular text commands.
 - [The coordinator](calls/coordinator.go) owns one FIFO for both directions. A sender keeps their slot through result delivery. During SDK execution, chat handlers read snapshots and send matching hangups to the SDK service. The worker rechecks the incoming deadline before execution.
 - [Delivery](calls/delivery.go) sends the result before its MP3 attachment and closes the SDK result on every path. The coordinator runs up to four background deliveries and uses the worker when all four slots are occupied.
 - The Go queue holds up to 256 waiting calls. Without an OpenAI key, option 16 sends `call_failed`, incoming calls are ignored and option 17 still sends the instruction. The upstream v1.1.0 receiver logs complete webhook payloads and may panic before scene dispatch if an incoming call lacks a string `from` field.

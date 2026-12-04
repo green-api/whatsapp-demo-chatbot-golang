@@ -108,7 +108,7 @@ To stop the chatbot, use the keyboard shortcut `Ctrl + C` in the command line.
 
 Incoming and outgoing calls share one queue. After the conversation, the bot sends a localized result and attaches `call-recording.mp3` if a recording is available.
 
-Use a connected GREEN-API instance with VoIP access and an OpenAI key with access to the configured Realtime model. The bot enables `incomingCallWebhook` at startup. Build with CGO and a C compiler, and make `ffmpeg` available on `PATH` for MP3 export. Run from the project root so the bot can read `strings.yaml` and `assets/incoming_call.png`.
+Use a connected GREEN-API instance with VoIP access and an OpenAI key with access to the configured Realtime model. The bot enables `incomingCallWebhook` at startup. Build with CGO and a C compiler, and make `ffmpeg` available on `PATH` for MP3 export. Run from the project root so the bot can read `strings.yaml`.
 
 | Optional environment variable | Default |
 |---|---|
