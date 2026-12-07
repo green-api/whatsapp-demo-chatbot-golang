@@ -14,7 +14,7 @@ import (
 const (
 	outgoingCallOption = "16"
 	incomingCallOption = "17"
-	incomingCallImage  = "incoming_call.png"
+	incomingCallImage  = "incoming_call.jpg"
 )
 
 type CallHandlers struct {
