@@ -83,7 +83,7 @@ func TestCallHandlersThroughSDKScenes(t *testing.T) {
 		{"sendMessage", menuUser, CallText("call_cancelled", "ru"), ""},
 		{"sendFileByUrl", menuUser, strings.TrimSpace(CallText("menu", "ru")), "welcome.jpg"},
 		{"sendMessage", groupChat, CallText("call_private_chat_only", "ru"), ""},
-		{"sendFileByUpload", groupChat, CallText("call_incoming_instruction", "ru"), incomingCallImage},
+		{"sendFileByUrl", groupChat, CallText("call_incoming_instruction", "ru"), incomingCallImage},
 		{"sendMessage", gptUser, CallText("call_queued", "ru"), ""},
 	})
 
@@ -124,7 +124,7 @@ func TestMenuThroughSDKScenesWithoutOpenAI(t *testing.T) {
 		{"sendMessage", gptUser, CallText("chat_gpt_error", "ru"), ""},
 		{"sendMessage", gptUser, CallText("call_failed", "ru"), ""},
 		{"sendMessage", groupChat, CallText("call_failed", "ru"), ""},
-		{"sendFileByUpload", gptUser, CallText("call_incoming_instruction", "ru"), incomingCallImage},
+		{"sendFileByUrl", gptUser, CallText("call_incoming_instruction", "ru"), incomingCallImage},
 		{"sendMessage", gptUser, CallText("send_text_message", "ru") + util.GetString([]string{"links", "ru", "send_text_documentation"}), ""},
 	})
 
